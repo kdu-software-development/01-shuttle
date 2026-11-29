@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}예약 결과 | 경동대학교 셔틀버스{% endblock %}
+{% block content %}
+<section class="result-layout">
+  <div class="result-card">
+    <div class="result-mark {{ 'success' if result_type == 'reserved' else 'waiting' }}">
+      {{ '✓' if result_type == 'reserved' else '…' }}
+    </div>
+
+    {% if result_type == "reserved" %}
+      <span class="eyebrow">RESERVATION COMPLETE</span>
+      <h1>예약이 완료되었습니다.</h1>
+      <p>배정된 차량과 좌석 정보를 확인해주세요.</p>
+    {% else %}
+      <span class="eyebrow">WAITING LIST</span>
+      <h1>대기 등록이 완료되었습니다.</h1>
+      <p>취소 좌석이 발생하면 대기 순번에 따라 예약으로 전환됩니다.</p>
+    {% endif %}
+
+    <div class="result-summary">
+      <div><span>탑승 날짜</span><b>{{ ride_date }}</b></div>
+      <div><span>노선</span><b>{{ route_name }} · {{ direction }}</b></div>
+      <div><span>운행 시간</span><b>{{ departure_time }} → {{ arrival_time }}</b></div>
+
+      {% if result_type == "reserved" %}
+        <div><span>배정 차량</span><b>{{ bus_number }}호차</b></div>
+        <div><span>배정 좌석</span><b>{{ seat_number }}번</b></div>
+        <div><span>예약 순번</span><b>{{ reservation_order }}</b></div>
+      {% else %}
+        <div class="wide-result"><span>대기 순번</span><b>{{ wait_order }}번</b></div>
+      {% endif %}
+    </div>
+
+    <div class="result-actions">
+      <a class="primary-btn" href="{{ url_for('reservations') }}">예약 내역 확인</a>
+      <a class="ghost-btn" href="{{ url_for('main') }}">메인으로</a>
+    </div>
+  </div>
+
+  <div class="result-mascot">
+    <img src="{{ url_for('static', filename='kdu_mascot.png') }}" alt="경동대학교 마스코트">
+    <p>{{ '안전한 탑승 되세요!' if result_type == 'reserved' else '대기 상태를 계속 확인해주세요!' }}</p>
+  </div>
+</section>
+{% endblock %}

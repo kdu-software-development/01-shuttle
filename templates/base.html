@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b3f7a">
+  <title>{% block title %}경동대학교 셔틀버스 예약 시스템{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='kdu_logo.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <div class="utility-bar">
+    <div class="utility-inner">
+      <span>KYUNGDONG UNIVERSITY</span>
+      <div>
+        <span>METROPOL CAMPUS</span>
+        <span class="utility-sep">|</span>
+        <span>소프트웨어융합보안학과</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{{ url_for('main') }}">
+        <img src="{{ url_for('static', filename='kdu_logo.png') }}" alt="KDU 로고">
+        <div class="brand-text">
+          <strong>경동대학교</strong>
+          <span>소프트웨어융합보안학과</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a class="{{ 'active' if request.endpoint == 'main' else '' }}" href="{{ url_for('main') }}">홈</a>
+        <a class="{{ 'active' if request.endpoint == 'timetable' else '' }}" href="{{ url_for('timetable') }}">시간표 조회</a>
+        <a class="{{ 'active' if request.endpoint in ['reserve','waitlist_confirm','waitlist'] else '' }}" href="{{ url_for('reserve') }}">예약 신청</a>
+        <a class="{{ 'active' if request.endpoint in ['reservations','cancel_reservation'] else '' }}" href="{{ url_for('reservations') }}">예약 내역</a>
+        <a class="{{ 'active' if request.endpoint in ['driver','driver_complete','driver_no_show'] else '' }}" href="{{ url_for('driver') }}">기사용 화면</a>
+      </nav>
+
+      <a class="logout" href="{{ url_for('logout') }}">로그아웃</a>
+    </div>
+  </header>
+
+  <div class="sub-identity">
+    <div class="sub-identity-inner">
+      <span class="sub-kicker">Department of Computer Software and Cybersecurity</span>
+      <strong>소프트웨어융합보안학과 · 셔틀버스 예약 시스템</strong>
+    </div>
+  </div>
+
+  <main class="page-shell">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash-wrap">
+          {% for message in messages %}
+            <div class="flash-message">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="{{ url_for('static', filename='kdu_logo.png') }}" alt="">
+        <div>
+          <strong>경동대학교 메트로폴캠퍼스</strong>
+          <span>경기도 양주시 경동대학로 27</span>
+        </div>
+      </div>
+      <div class="footer-meta">Shuttle Reservation System · Flask · SQLite · Jinja2</div>
+    </div>
+  </footer>
+  {% block script %}{% endblock %}
+</body>
+</html>

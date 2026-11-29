@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}예약 내역 | 경동대학교 셔틀버스{% endblock %}
+{% block content %}
+<section class="page-title-row simple">
+  <div>
+    <span class="eyebrow">MY RESERVATION</span>
+    <h1>예약 내역 조회</h1>
+    <p>현재 예약과 대기 상태, 이전 이용 기록을 확인할 수 있습니다.</p>
+  </div>
+</section>
+
+<section class="surface-card">
+{% if reservations %}
+  <div class="table-scroll">
+    <table class="data-table history-table">
+      <thead>
+        <tr>
+          <th>번호</th><th>탑승일</th><th>노선</th><th>구분</th><th>출발</th>
+          <th>차량</th><th>좌석</th><th>예약순번</th><th>대기순번</th><th>상태</th><th>취소마감</th><th>관리</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for r in reservations %}
+        <tr>
+          <td>{{ r["reservation_id"] }}</td>
+          <td>{{ r["ride_date"] }}</td>
+          <td class="route-name">{{ r["route_name"] }}</td>
+          <td>{{ r["direction"] }}</td>
+          <td class="time-cell">{{ r["departure_time"] }}</td>
+          <td>{{ (r["bus_number"] ~ "호차") if r["bus_number"] else "-" }}</td>
+          <td>{{ (r["seat_number"] ~ "번") if r["seat_number"] else "-" }}</td>
+          <td>{{ r["reservation_order"] or "-" }}</td>
+          <td>{{ r["wait_order"] or "-" }}</td>
+          <td>
+            {% if r["status"]=="RESERVED" %}<span class="status-chip green">예약 완료</span>
+            {% elif r["status"]=="WAITING" %}<span class="status-chip amber">대기 중</span>
+            {% elif r["status"]=="CANCELLED" %}<span class="status-chip slate">취소</span>
+            {% elif r["status"]=="COMPLETED" %}<span class="status-chip blue">이용 완료</span>
+            {% elif r["status"]=="NO_SHOW" %}<span class="status-chip red">노쇼</span>
+            {% endif %}
+          </td>
+          <td>{{ r["cancel_deadline"] }}</td>
+          <td>
+            {% if r["cancelable"] %}
+              <form method="POST" action="{{ url_for('cancel_reservation', reservation_id=r['reservation_id']) }}"
+                    onsubmit="return confirm('이 예약을 취소하시겠습니까?');">
+                <button class="mini-danger-btn" type="submit">예약 취소</button>
+              </form>
+            {% else %}
+              <span class="muted-text">-</span>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="empty-state">
+    <img src="{{ url_for('static', filename='kdu_mascot.png') }}" alt="">
+    <h2>아직 예약 내역이 없습니다.</h2>
+    <p>시간표를 확인하고 첫 셔틀 예약을 진행해보세요.</p>
+    <a class="primary-btn" href="{{ url_for('reserve') }}">예약하러 가기</a>
+  </div>
+{% endif %}
+</section>
+{% endblock %}

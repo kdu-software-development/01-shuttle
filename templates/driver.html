@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}기사용 탑승 확인 | 경동대학교 셔틀버스{% endblock %}
+{% block content %}
+<section class="page-title-row simple">
+  <div>
+    <span class="eyebrow">DRIVER</span>
+    <h1>기사용 탑승 확인</h1>
+    <p>출발 시각이 지난 예약에 한해 이용 완료 또는 노쇼 처리가 가능합니다.</p>
+  </div>
+</section>
+
+<section class="driver-toolbar">
+  <form method="GET" action="{{ url_for('driver') }}" class="driver-date-form">
+    <label for="ride_date">탑승 날짜</label>
+    <div class="input-action">
+      <input type="date" id="ride_date" name="ride_date" value="{{ selected_date }}" required>
+      <button class="primary-btn" type="submit">예약자 조회</button>
+    </div>
+  </form>
+
+  <div class="driver-rule">
+    <div class="rule-symbol">!</div>
+    <div>
+      <strong>노쇼 처리 기준</strong>
+      <span>출발 시각 이후 미탑승 예약을 NO_SHOW 상태로 저장합니다.</span>
+    </div>
+  </div>
+</section>
+
+<section class="surface-card">
+{% if reservations %}
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>번호</th><th>학번</th><th>노선</th><th>구분</th><th>출발</th>
+          <th>차량</th><th>좌석</th><th>상태</th><th>탑승 처리</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for r in reservations %}
+        <tr>
+          <td>{{ r["reservation_id"] }}</td>
+          <td class="route-name">{{ r["student_id"] }}</td>
+          <td>{{ r["route_name"] }}</td>
+          <td>{{ r["direction"] }}</td>
+          <td class="time-cell">{{ r["departure_time"] }}</td>
+          <td>{{ (r["bus_number"] ~ "호차") if r["bus_number"] else "-" }}</td>
+          <td>{{ (r["seat_number"] ~ "번") if r["seat_number"] else "-" }}</td>
+          <td>
+            {% if r["status"]=="RESERVED" %}<span class="status-chip green">예약 완료</span>
+            {% elif r["status"]=="COMPLETED" %}<span class="status-chip blue">이용 완료</span>
+            {% elif r["status"]=="NO_SHOW" %}<span class="status-chip red">노쇼</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if r["processable"] %}
+              <div class="action-inline">
+                <form method="POST" action="{{ url_for('driver_complete', reservation_id=r['reservation_id']) }}">
+                  <button class="mini-primary-btn" type="submit">탑승 완료</button>
+                </form>
+                <form method="POST" action="{{ url_for('driver_no_show', reservation_id=r['reservation_id']) }}"
+                      onsubmit="return confirm('노쇼 처리하시겠습니까?');">
+                  <button class="mini-danger-btn" type="submit">노쇼</button>
+                </form>
+              </div>
+            {% elif r["status"]=="RESERVED" %}
+              <span class="muted-text">출발 전</span>
+            {% else %}
+              <span class="muted-text">처리 완료</span>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="empty-state compact">
+    <img src="{{ url_for('static', filename='kdu_mascot.png') }}" alt="">
+    <h2>선택한 날짜의 예약자가 없습니다.</h2>
+    <p>다른 탑승 날짜를 선택해 조회해주세요.</p>
+  </div>
+{% endif %}
+</section>
+{% endblock %}

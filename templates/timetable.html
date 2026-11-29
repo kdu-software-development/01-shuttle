@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}시간표 | 경동대학교 셔틀버스{% endblock %}
+{% block content %}
+<section class="page-title-row simple">
+  <div>
+    <span class="eyebrow">TIMETABLE</span>
+    <h1>2026년도 셔틀버스 시간표</h1>
+    <p>요일별 숫자는 해당 시간대의 운행 대수이며, ‘-’는 미운행을 의미합니다.</p>
+  </div>
+</section>
+
+<section class="surface-card">
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>노선</th>
+          <th>구분</th>
+          <th>출발 장소</th>
+          <th>출발</th>
+          <th>경유지</th>
+          <th>경유</th>
+          <th>도착 장소</th>
+          <th>도착</th>
+          <th>월</th><th>화</th><th>수</th><th>목</th><th>금</th>
+          <th>옥정</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for shuttle in shuttles %}
+        <tr>
+          <td class="route-name">{{ shuttle["route_name"] }}</td>
+          <td>
+            <span class="status-chip {{ 'blue' if shuttle['direction']=='등교' else 'slate' }}">{{ shuttle["direction"] }}</span>
+          </td>
+          <td class="left">{{ shuttle["departure_place"] }}</td>
+          <td class="time-cell">{{ shuttle["departure_time"] }}</td>
+          <td>{{ shuttle["stop_place"] or "-" }}</td>
+          <td>{{ shuttle["stop_time"] or "-" }}</td>
+          <td class="left">{{ shuttle["arrival_place"] }}</td>
+          <td class="time-cell">{{ shuttle["arrival_time"] }}</td>
+          <td>{{ shuttle["monday_count"] if shuttle["monday_count"] > 0 else "-" }}</td>
+          <td>{{ shuttle["tuesday_count"] if shuttle["tuesday_count"] > 0 else "-" }}</td>
+          <td>{{ shuttle["wednesday_count"] if shuttle["wednesday_count"] > 0 else "-" }}</td>
+          <td>{{ shuttle["thursday_count"] if shuttle["thursday_count"] > 0 else "-" }}</td>
+          <td>{{ shuttle["friday_count"] if shuttle["friday_count"] > 0 else "-" }}</td>
+          <td>{{ "O" if shuttle["via_okjeong"] == 1 else "-" }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-note">
+    <span class="note-dot"></span>
+    월~목 양주역 등교 첫차 08:00과 월~금 양주역 하교 막차 18:30은 양주 옥정을 경유합니다.
+  </div>
+</section>
+{% endblock %}

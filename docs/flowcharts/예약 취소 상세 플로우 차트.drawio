@@ -1,0 +1,133 @@
+<mxfile host="Electron">
+  <diagram name="페이지-1" id="4_cEvENZ89juNezS3df6">
+    <mxGraphModel dx="3184" dy="2571" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" mermaidData="{&#xa;  &quot;data&quot;: &quot;flowchart TB\n\n    START([시작])\n\n    A[\&quot;1. 예약 내역 조회&lt;br/&gt;(현재 예약한 셔틀버스 내역을 확인합니다.)\&quot;]\n\n    B[\&quot;2. 취소할 예약 선택&lt;br/&gt;(취소할 예약을 선택합니다.)\&quot;]\n\n    C[\&quot;3. 본인 예약 확인&lt;br/&gt;(선택한 예약이 본인의 예약인지 확인합니다.)\&quot;]\n\n    D{\&quot;4. 취소 가능한 시간인가?&lt;br/&gt;(해당 버스 출발 10분 전까지인가?)\&quot;}\n\n    D_NO[\&quot;취소 불가 안내&lt;br/&gt;(출발 10분 전 이후에는&lt;br/&gt;취소할 수 없습니다.)\&quot;]\n\n    BACK[\&quot;예약 내역으로 돌아가기\&quot;]\n\n    E[\&quot;5. 예약 취소&lt;br/&gt;(선택한 예약을 취소합니다.)\&quot;]\n\n    F[\&quot;6. 배정 좌석 해제&lt;br/&gt;(해당 예약의 배정 좌석을 해제합니다.)\&quot;]\n\n    G[\&quot;7. 예약 가능 인원 증가&lt;br/&gt;(해당 버스의 예약 가능 인원이&lt;br/&gt;1명 증가합니다.)\&quot;]\n\n    H[\&quot;8. 취소 완료&lt;br/&gt;(예약 취소가 완료되었습니다.)\&quot;]\n\n    END([종료])\n\n\n    %% =========================\n    %% 메인 흐름\n    %% =========================\n\n    START --&gt; A\n    A --&gt; B\n    B --&gt; C\n    C --&gt; D\n\n    %% 취소 가능 시간 아님\n    D -- \&quot;아니오\&quot; --&gt; D_NO\n    D_NO --&gt; BACK\n    BACK --&gt; A\n\n    %% 취소 가능\n    D -- \&quot;예\&quot; --&gt; E\n    E --&gt; F\n    F --&gt; G\n    G --&gt; H\n    H --&gt; END\n\n\n    %% =========================\n    %% 스타일\n    %% =========================\n\n    classDef startEnd fill:#e8f2ff,stroke:#2563eb,stroke-width:2px,color:#111;\n    classDef process fill:#f8fafc,stroke:#2563eb,stroke-width:1.5px,color:#111;\n    classDef decision fill:#dcfce7,stroke:#059669,stroke-width:1.5px,color:#111;\n    classDef error fill:#fff1f2,stroke:#fb7185,stroke-width:1.5px,color:#b91c1c;\n    classDef complete fill:#ecfdf5,stroke:#10b981,stroke-width:1.5px,color:#111;\n\n    class START,END startEnd;\n    class A,B,C,E,F,G,BACK process;\n    class D decision;\n    class D_NO error;\n    class H complete;&quot;,&#xa;  &quot;config&quot;: null&#xa;}" id="nHS3X2Pnjy-Yne8MyAV3-1">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry height="1010" width="680" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="nHS3X2Pnjy-Yne8MyAV3-26" edge="1" parent="nHS3X2Pnjy-Yne8MyAV3-1" source="nHS3X2Pnjy-Yne8MyAV3-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="nHS3X2Pnjy-Yne8MyAV3-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="시작" mermaidId="n:START" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#e8f2ff;strokeColor=#2563eb;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="시작" id="nHS3X2Pnjy-Yne8MyAV3-2">
+          <mxCell parent="nHS3X2Pnjy-Yne8MyAV3-1" style="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#e8f2ff;strokeColor=#2563eb;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="40" width="183" x="-90.5" y="-1080" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="nHS3X2Pnjy-Yne8MyAV3-27" edge="1" parent="nHS3X2Pnjy-Yne8MyAV3-1" source="nHS3X2Pnjy-Yne8MyAV3-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="nHS3X2Pnjy-Yne8MyAV3-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="1. 예약 내역 조회&#xa;(현재 예약한 셔틀버스 내역을 확인합니다.)" mermaidId="n:A" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#f8fafc;strokeColor=#2563eb;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="1. 예약 내역 조회&#xa;(현재 예약한 셔틀버스 내역을 확인합니다.)" id="nHS3X2Pnjy-Yne8MyAV3-3">
+          <mxCell parent="nHS3X2Pnjy-Yne8MyAV3-1" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#f8fafc;strokeColor=#2563eb;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="73" width="347" x="-172.5" y="-999" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="nHS3X2Pnjy-Yne8MyAV3-28" edge="1" parent="nHS3X2Pnjy-Yne8MyAV3-1" source="nHS3X2Pnjy-Yne8MyAV3-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="nHS3X2Pnjy-Yne8MyAV3-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="2. 취소할 예약 선택&#xa;(취소할 예약을 선택합니다.)" mermaidId="n:B" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#f8fafc;strokeColor=#2563eb;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="2. 취소할 예약 선택&#xa;(취소할 예약을 선택합니다.)" id="nHS3X2Pnjy-Yne8MyAV3-4">
+          <mxCell parent="nHS3X2Pnjy-Yne8MyAV3-1" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#f8fafc;strokeColor=#2563eb;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="73" width="249" x="-123.5" y="-889" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="nHS3X2Pnjy-Yne8MyAV3-29" edge="1" parent="nHS3X2Pnjy-Yne8MyAV3-1" source="nHS3X2Pnjy-Yne8MyAV3-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="nHS3X2Pnjy-Yne8MyAV3-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="3. 본인 예약 확인&#xa;(선택한 예약이 본인의 예약인지 확인합니다.)" mermaidId="n:C" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#f8fafc;strokeColor=#2563eb;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="3. 본인 예약 확인&#xa;(선택한 예약이 본인의 예약인지 확인합니다.)" id="nHS3X2Pnjy-Yne8MyAV3-5">
+          <mxCell parent="nHS3X2Pnjy-Yne8MyAV3-1" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#f8fafc;strokeColor=#2563eb;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="73" width="362" x="-180" y="-769" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="nHS3X2Pnjy-Yne8MyAV3-30" edge="1" parent="nHS3X2Pnjy-Yne8MyAV3-1" source="nHS3X2Pnjy-Yne8MyAV3-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="nHS3X2Pnjy-Yne8MyAV3-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nHS3X2Pnjy-Yne8MyAV3-32" edge="1" parent="nHS3X2Pnjy-Yne8MyAV3-1" source="nHS3X2Pnjy-Yne8MyAV3-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="nHS3X2Pnjy-Yne8MyAV3-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="4. 취소 가능한 시간인가?&#xa;(해당 버스 출발 10분 전까지인가?)" mermaidId="n:D" mermaidBaseStyle="rhombus;html=1;strokeWidth=1.5;whiteSpace=wrap;fillColor=#dcfce7;strokeColor=#059669;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="4. 취소 가능한 시간인가?&#xa;(해당 버스 출발 10분 전까지인가?)" id="nHS3X2Pnjy-Yne8MyAV3-6">
+          <mxCell parent="nHS3X2Pnjy-Yne8MyAV3-1" style="rhombus;html=1;strokeWidth=1.5;whiteSpace=wrap;fillColor=#dcfce7;strokeColor=#059669;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="190" width="324" x="-161" y="-659" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="nHS3X2Pnjy-Yne8MyAV3-31" edge="1" parent="nHS3X2Pnjy-Yne8MyAV3-1" source="nHS3X2Pnjy-Yne8MyAV3-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="nHS3X2Pnjy-Yne8MyAV3-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="취소 불가 안내&#xa;(출발 10분 전 이후에는&#xa;취소할 수 없습니다.)" mermaidId="n:D_NO" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#fff1f2;strokeColor=#fb7185;fontColor=#b91c1c;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="취소 불가 안내&#xa;(출발 10분 전 이후에는&#xa;취소할 수 없습니다.)" id="nHS3X2Pnjy-Yne8MyAV3-7">
+          <mxCell parent="nHS3X2Pnjy-Yne8MyAV3-1" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#fff1f2;strokeColor=#fb7185;fontColor=#b91c1c;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="93" width="215" x="211.5" y="-610.5" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="예약 내역으로 돌아가기" mermaidId="n:BACK" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#f8fafc;strokeColor=#2563eb;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="예약 내역으로 돌아가기" id="nHS3X2Pnjy-Yne8MyAV3-8">
+          <mxCell parent="nHS3X2Pnjy-Yne8MyAV3-1" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#f8fafc;strokeColor=#2563eb;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="54" width="217" x="211.5" y="-469" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="nHS3X2Pnjy-Yne8MyAV3-33" edge="1" parent="nHS3X2Pnjy-Yne8MyAV3-1" source="nHS3X2Pnjy-Yne8MyAV3-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1" y="-270" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <UserObject label="5. 예약 취소&#xa;(선택한 예약을 취소합니다.)" mermaidId="n:E" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#f8fafc;strokeColor=#2563eb;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="5. 예약 취소&#xa;(선택한 예약을 취소합니다.)" id="nHS3X2Pnjy-Yne8MyAV3-9">
+          <mxCell parent="nHS3X2Pnjy-Yne8MyAV3-1" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#f8fafc;strokeColor=#2563eb;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="73" width="249" x="-123.5" y="-400" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="nHS3X2Pnjy-Yne8MyAV3-34" edge="1" parent="nHS3X2Pnjy-Yne8MyAV3-1" source="nHS3X2Pnjy-Yne8MyAV3-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="nHS3X2Pnjy-Yne8MyAV3-11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="6. 배정 좌석 해제&#xa;(해당 예약의 배정 좌석을 해제합니다.)" mermaidId="n:F" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#f8fafc;strokeColor=#2563eb;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="6. 배정 좌석 해제&#xa;(해당 예약의 배정 좌석을 해제합니다.)" id="nHS3X2Pnjy-Yne8MyAV3-10">
+          <mxCell parent="nHS3X2Pnjy-Yne8MyAV3-1" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#f8fafc;strokeColor=#2563eb;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="73" width="318" x="-155" y="-270" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="nHS3X2Pnjy-Yne8MyAV3-35" edge="1" parent="nHS3X2Pnjy-Yne8MyAV3-1" source="nHS3X2Pnjy-Yne8MyAV3-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="nHS3X2Pnjy-Yne8MyAV3-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="7. 예약 가능 인원 증가&#xa;(해당 버스의 예약 가능 인원이&#xa;1명 증가합니다.)" mermaidId="n:G" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#f8fafc;strokeColor=#2563eb;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="7. 예약 가능 인원 증가&#xa;(해당 버스의 예약 가능 인원이&#xa;1명 증가합니다.)" id="nHS3X2Pnjy-Yne8MyAV3-11">
+          <mxCell parent="nHS3X2Pnjy-Yne8MyAV3-1" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#f8fafc;strokeColor=#2563eb;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="93" width="262" x="-127" y="-150" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="nHS3X2Pnjy-Yne8MyAV3-36" edge="1" parent="nHS3X2Pnjy-Yne8MyAV3-1" source="nHS3X2Pnjy-Yne8MyAV3-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.543;entryY=0.008;entryDx=0;entryDy=0;entryPerimeter=0;" target="nHS3X2Pnjy-Yne8MyAV3-13">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="10" y="100" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <UserObject label="8. 취소 완료&#xa;(예약 취소가 완료되었습니다.)" mermaidId="n:H" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#ecfdf5;strokeColor=#10b981;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="8. 취소 완료&#xa;(예약 취소가 완료되었습니다.)" id="nHS3X2Pnjy-Yne8MyAV3-12">
+          <mxCell parent="nHS3X2Pnjy-Yne8MyAV3-1" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#ecfdf5;strokeColor=#10b981;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="73" width="264" x="-128" y="-10" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="종료" mermaidId="n:END" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#e8f2ff;strokeColor=#2563eb;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="종료" id="nHS3X2Pnjy-Yne8MyAV3-13">
+          <mxCell parent="nHS3X2Pnjy-Yne8MyAV3-1" style="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#e8f2ff;strokeColor=#2563eb;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="40" width="140" x="-80" y="100" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;span style=&quot;font-size: 20px;&quot;&gt;주요 규칙&lt;/span&gt;&lt;div&gt;&lt;span style=&quot;font-size: 20px;&quot;&gt;1. 출발 10분전까지만&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 20px; background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&amp;nbsp; &amp;nbsp; 예약 취소가 가능합니다&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 20px; background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 20px; background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;2. 본인이 예약한 내역만 취소할&amp;nbsp; &amp;nbsp; &amp;nbsp; 수 있습니다.&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 20px; background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 20px;&quot;&gt;3. 예약을 취소하면 배정된 좌석이 해제되고, 해당 버스의 예약 가능 인원이 1명 증가합니다.&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 20px;&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 20px; background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;4. 취소가 완료되면 화면 상단의 예약 상태가 즉시 갱신됩니다.&amp;nbsp;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 20px; background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 20px;&quot;&gt;5. 취소 후에는 다시 시간표에서 새로운 예약을 진행할 수 있습니다.&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 20px;&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;" mermaidId="n:START" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#e8f2ff;strokeColor=#2563eb;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="시작" id="nHS3X2Pnjy-Yne8MyAV3-40">
+          <mxCell parent="nHS3X2Pnjy-Yne8MyAV3-1" style="html=1;rounded=1;whiteSpace=wrap;arcSize=0;strokeWidth=2;fillColor=#fff2cc;strokeColor=#d6b656;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;align=left;" vertex="1">
+            <mxGeometry height="387.5" width="440" x="230" y="-1120" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;span style=&quot;font-size: 20px;&quot;&gt;참고 사항&lt;br&gt;&lt;/span&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(17, 17, 17); font-size: 20px; background-color: transparent;&quot;&gt;•&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;font-size: 20px;&quot;&gt;출발 10분 전 이후에는 취소 버튼이 비활성화되거나,&amp;nbsp;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 20px;&quot;&gt;&amp;nbsp; &amp;nbsp;클릭 시 취소 불가 안내 메시지가 표시됩니다.&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(17, 17, 17); font-size: 20px; background-color: transparent;&quot;&gt;•&lt;/span&gt;&lt;span style=&quot;font-size: 20px;&quot;&gt;&amp;nbsp;취소가 정상적으로 완료되었는지 반드시 화면&amp;nbsp;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 20px;&quot;&gt;&amp;nbsp; &amp;nbsp; 상단의 예약 상태를 확인해야 합니다.&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(17, 17, 17); font-size: 20px; background-color: transparent;&quot;&gt;•&lt;/span&gt;&lt;span style=&quot;font-size: 20px;&quot;&gt;&amp;nbsp;취소 후 해당 좌석은 다른 사용자가 예약할 수&amp;nbsp;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 20px;&quot;&gt;&amp;nbsp; &amp;nbsp; 있습니다.&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(17, 17, 17); font-size: 20px; background-color: transparent;&quot;&gt;•&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); font-size: 20px;&quot;&gt;취소 내역은 예약 내역 조회 화면에서 확인할 수&amp;nbsp;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 20px;&quot;&gt;&amp;nbsp; &amp;nbsp; 있습니다.&lt;/span&gt;&lt;/div&gt;" mermaidId="n:START" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#e8f2ff;strokeColor=#2563eb;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="시작" id="nHS3X2Pnjy-Yne8MyAV3-41">
+          <mxCell parent="nHS3X2Pnjy-Yne8MyAV3-1" style="html=1;rounded=1;whiteSpace=wrap;arcSize=0;strokeWidth=2;fillColor=#F5F3FF;strokeColor=#9673a6;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;align=left;" vertex="1">
+            <mxGeometry height="213" width="460" x="-632.5" y="-190" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;font style=&quot;font-size: 20px;&quot;&gt;화면 표시 예시&lt;br&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 20px;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(17, 17, 17), rgb(0, 0, 0));&quot;&gt;•&amp;nbsp;&lt;/span&gt;예약한 노션&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 20px;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(17, 17, 17), rgb(0, 0, 0));&quot;&gt;•&amp;nbsp;&lt;/span&gt;출발 시간&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 20px;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(17, 17, 17), rgb(0, 0, 0));&quot;&gt;•&amp;nbsp;&lt;/span&gt;탑승 장소&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 20px;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(17, 17, 17), rgb(0, 0, 0));&quot;&gt;•&amp;nbsp;&lt;/span&gt;배정 좌석 번호&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 20px;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(17, 17, 17), rgb(0, 0, 0));&quot;&gt;•&amp;nbsp;&lt;/span&gt;예약 상태&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 20px;&quot;&gt;&amp;nbsp; (예 : 예약됨)&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 20px;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(17, 17, 17), rgb(0, 0, 0));&quot;&gt;•&amp;nbsp;&lt;/span&gt;취소버튼&lt;/font&gt;&lt;/div&gt;" mermaidId="n:A" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#f8fafc;strokeColor=#2563eb;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="1. 예약 내역 조회&#xa;(현재 예약한 셔틀버스 내역을 확인합니다.)" id="nHS3X2Pnjy-Yne8MyAV3-38">
+          <mxCell parent="nHS3X2Pnjy-Yne8MyAV3-1" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#f8fafc;strokeColor=#2563eb;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;align=left;" vertex="1">
+            <mxGeometry height="231" width="264" x="-590" y="-1078" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="nHS3X2Pnjy-Yne8MyAV3-42" parent="nHS3X2Pnjy-Yne8MyAV3-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;아니요&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="135" y="-630" as="geometry" />
+        </mxCell>
+        <mxCell id="nHS3X2Pnjy-Yne8MyAV3-43" parent="nHS3X2Pnjy-Yne8MyAV3-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;예&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="30" y="-457" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

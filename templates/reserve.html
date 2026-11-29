@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+{% block title %}예약 신청 | 경동대학교 셔틀버스{% endblock %}
+{% block content %}
+<section class="page-title-row">
+  <div>
+    <span class="eyebrow">RESERVATION</span>
+    <h1>셔틀버스 예약 신청</h1>
+    <p>탑승 날짜와 방향을 선택하면 해당 날짜에 실제 운행하는 셔틀만 표시됩니다.</p>
+  </div>
+  <img class="title-mascot" src="{{ url_for('static', filename='kdu_mascot.png') }}" alt="">
+</section>
+
+{% if reservation_restricted %}
+  <div class="inline-alert danger">
+    <b>신규 예약 제한</b>
+    최근 {{ no_show_window_days }}일 동안 노쇼가 {{ no_show_count }}회 발생하여 신규 예약 및 대기 등록이 제한됩니다.
+  </div>
+{% endif %}
+
+<section class="content-grid two">
+  <div class="surface-card">
+    <div class="card-heading">
+      <span class="step-pill">STEP 1</span>
+      <div>
+        <h2>예약 정보 선택</h2>
+        <p>날짜 → 방향 → 셔틀 순서로 선택해주세요.</p>
+      </div>
+    </div>
+
+    <form method="POST" action="{{ url_for('reserve') }}" class="form-stack">
+      <div class="field">
+        <label for="ride_date">탑승 날짜</label>
+        <input type="date" id="ride_date" name="ride_date" min="{{ today }}" required {% if reservation_restricted %}disabled{% endif %}>
+      </div>
+
+      <div class="field">
+        <label for="direction">이용 방향</label>
+        <select id="direction" required {% if reservation_restricted %}disabled{% endif %}>
+          <option value="">등교 / 하교 선택</option>
+          <option value="등교">등교</option>
+          <option value="하교">하교</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="schedule_id">셔틀버스</label>
+        <select id="schedule_id" name="schedule_id" required {% if reservation_restricted %}disabled{% endif %}>
+          <option value="">날짜와 방향을 먼저 선택하세요</option>
+          {% for shuttle in schedules %}
+          <option
+            value="{{ shuttle['schedule_id'] }}"
+            data-direction="{{ shuttle['direction'] }}"
+            data-mon="{{ shuttle['monday_count'] }}"
+            data-tue="{{ shuttle['tuesday_count'] }}"
+            data-wed="{{ shuttle['wednesday_count'] }}"
+            data-thu="{{ shuttle['thursday_count'] }}"
+            data-fri="{{ shuttle['friday_count'] }}">
+            [{{ shuttle["direction"] }}] {{ shuttle["route_name"] }} · {{ shuttle["departure_time"] }} → {{ shuttle["arrival_time"] }}
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div id="schedule_message" class="inline-alert warning hidden"></div>
+
+      <button class="primary-btn wide" type="submit" id="reserve_button" {% if reservation_restricted %}disabled{% endif %}>
+        예약 신청
+      </button>
+    </form>
+  </div>
+
+  <aside class="surface-card guide-card">
+    <div class="card-heading">
+      <span class="step-pill soft">GUIDE</span>
+      <div>
+        <h2>예약 이용 규칙</h2>
+        <p>예약 전 꼭 확인해주세요.</p>
+      </div>
+    </div>
+
+    <div class="guide-list">
+      <div><span>01</span><p>예약은 탑승일 전날 <b>18:30</b>부터 가능합니다.</p></div>
+      <div><span>02</span><p>예약과 취소는 버스 <b>출발 10분 전</b> 마감됩니다.</p></div>
+      <div><span>03</span><p>같은 날짜에는 등교 1회, 하교 1회만 예약할 수 있습니다.</p></div>
+      <div><span>04</span><p>차량과 좌석은 시스템이 자동으로 배정합니다.</p></div>
+      <div><span>05</span><p>만석인 경우 대기 등록을 선택할 수 있습니다.</p></div>
+    </div>
+
+    <div class="mascot-note">
+      <img src="{{ url_for('static', filename='kdu_mascot.png') }}" alt="">
+      <p>예약 완료 후에는<br><b>예약 내역</b>을 꼭 확인해주세요.</p>
+    </div>
+  </aside>
+</section>
+{% endblock %}
+
+{% block script %}
+<script>
+const rideDateInput = document.getElementById("ride_date");
+const directionSelect = document.getElementById("direction");
+const scheduleSelect = document.getElementById("schedule_id");
+const scheduleMessage = document.getElementById("schedule_message");
+const reserveButton = document.getElementById("reserve_button");
+const restricted = {{ 'true' if reservation_restricted else 'false' }};
+
+function setMessage(text) {
+  scheduleMessage.textContent = text;
+  scheduleMessage.classList.remove("hidden");
+}
+function hideMessage() {
+  scheduleMessage.classList.add("hidden");
+  scheduleMessage.textContent = "";
+}
+function filterSchedules() {
+  if (restricted || !rideDateInput || !directionSelect || !scheduleSelect) return;
+
+  const dateValue = rideDateInput.value;
+  const direction = directionSelect.value;
+  const options = scheduleSelect.querySelectorAll("option");
+
+  scheduleSelect.value = "";
+  hideMessage();
+
+  if (!dateValue || !direction) {
+    options.forEach((option, index) => {
+      if (index === 0) {
+        option.hidden = false;
+        option.disabled = false;
+        option.textContent = "날짜와 방향을 먼저 선택하세요";
+      } else {
+        option.hidden = true;
+        option.disabled = true;
+      }
+    });
+    reserveButton.disabled = true;
+    return;
+  }
+
+  const date = new Date(dateValue + "T00:00:00");
+  const day = date.getDay();
+
+  if (day === 0 || day === 6) {
+    options.forEach((option, index) => {
+      option.hidden = index !== 0;
+      option.disabled = index !== 0;
+    });
+    options[0].textContent = "선택한 날짜에는 운행이 없습니다";
+    setMessage("토요일과 일요일에는 셔틀버스가 운행하지 않습니다.");
+    reserveButton.disabled = true;
+    return;
+  }
+
+  const dayAttribute = {1:"mon", 2:"tue", 3:"wed", 4:"thu", 5:"fri"};
+  const attribute = dayAttribute[day];
+  let count = 0;
+
+  options.forEach((option, index) => {
+    if (index === 0) {
+      option.hidden = false;
+      option.disabled = false;
+      option.textContent = "셔틀버스를 선택하세요";
+      return;
+    }
+
+    const visible =
+      option.dataset.direction === direction &&
+      Number(option.dataset[attribute]) > 0;
+
+    option.hidden = !visible;
+    option.disabled = !visible;
+    if (visible) count += 1;
+  });
+
+  reserveButton.disabled = count === 0;
+
+  if (count === 0) {
+    options[0].textContent = "선택한 조건의 운행이 없습니다";
+    setMessage("선택한 날짜와 이용 방향에는 운행하는 셔틀버스가 없습니다.");
+  }
+}
+
+rideDateInput && rideDateInput.addEventListener("change", filterSchedules);
+directionSelect && directionSelect.addEventListener("change", filterSchedules);
+filterSchedules();
+</script>
+{% endblock %}

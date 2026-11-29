@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}홈 | 경동대학교 셔틀버스{% endblock %}
+{% block content %}
+<section class="official-hero">
+  <div class="official-hero-copy">
+    <span class="sub-kicker">SOFTWARE & CYBERSECURITY · METROPOL CAMPUS</span>
+    <h1>경동대학교 셔틀버스<br>예약 시스템</h1>
+    <p>{{ student_id }} 학생님, 경동대학교 메트로폴캠퍼스 무료 셔틀의 시간표 확인부터 예약·취소까지 한 곳에서 이용하세요.</p>
+    <div class="hero-button-row">
+      <a href="{{ url_for('reserve') }}" class="official-primary link-button">예약 신청</a>
+      <a href="{{ url_for('timetable') }}" class="official-secondary link-button">시간표 조회</a>
+    </div>
+    {% if reservation_restricted %}
+      <div class="notice danger hero-notice">최근 {{ no_show_window_days }}일 노쇼 {{ no_show_count }}회로 신규 예약 및 대기 등록이 제한되어 있습니다.</div>
+    {% endif %}
+  </div>
+  <div class="official-hero-visual">
+    <div class="hero-school-mark">KDU</div>
+    <img src="{{ url_for('static', filename='kdu_mascot.png') }}" alt="경동대학교 마스코트">
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="section-heading">
+    <div>
+      <span class="section-en">QUICK MENU</span>
+      <h2>주요 서비스</h2>
+    </div>
+    <p>자주 이용하는 기능을 빠르게 선택하세요.</p>
+  </div>
+  <div class="official-menu-grid">
+    <a href="{{ url_for('timetable') }}" class="official-menu-card">
+      <span class="menu-number">01</span>
+      <h3>셔틀 시간표 조회</h3>
+      <p>노선·출발·도착 시간과 요일별 운행 대수를 확인합니다.</p>
+      <span class="menu-arrow">바로가기 →</span>
+    </a>
+    <a href="{{ url_for('reserve') }}" class="official-menu-card primary-menu">
+      <span class="menu-number">02</span>
+      <h3>예약 신청</h3>
+      <p>탑승 날짜와 방향을 선택하고 예약 가능한 셔틀을 신청합니다.</p>
+      <span class="menu-arrow">예약하기 →</span>
+    </a>
+    <a href="{{ url_for('reservations') }}" class="official-menu-card">
+      <span class="menu-number">03</span>
+      <h3>예약 내역 조회</h3>
+      <p>예약·대기·취소 및 이용 상태를 확인하고 예약을 취소합니다.</p>
+      <span class="menu-arrow">조회하기 →</span>
+    </a>
+    <a href="{{ url_for('driver') }}" class="official-menu-card">
+      <span class="menu-number">04</span>
+      <h3>기사용 탑승 확인</h3>
+      <p>출발 시각 이후 탑승 완료 또는 노쇼 처리를 진행합니다.</p>
+      <span class="menu-arrow">기사 화면 →</span>
+    </a>
+  </div>
+</section>
+
+<section class="section-block split-info">
+  <div class="campus-info-panel">
+    <span class="section-en">SERVICE GUIDE</span>
+    <h2>셔틀 이용 안내</h2>
+    <ul class="official-list">
+      <li><b>예약 시작</b><span>탑승일 전날 18:30</span></li>
+      <li><b>예약·취소 마감</b><span>해당 버스 출발 10분 전</span></li>
+      <li><b>중복 예약</b><span>등교·하교 각각 하루 1회</span></li>
+      <li><b>좌석 배정</b><span>사용자 선택 없이 시스템 자동 배정</span></li>
+      <li><b>만석 시</b><span>대기 등록 가능</span></li>
+    </ul>
+  </div>
+  <div class="mission-panel">
+    <img src="{{ url_for('static', filename='kdu_logo.png') }}" alt="KDU">
+    <div>
+      <span>MAN OF MISSION</span>
+      <h3>사명을 가진 사람,<br>세상을 변화시키는 경동인</h3>
+      <p>경동대학교 메트로폴캠퍼스 셔틀 이용을 위한 학생 프로젝트입니다.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

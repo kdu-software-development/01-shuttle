@@ -1,0 +1,176 @@
+<mxfile host="Electron">
+  <diagram name="페이지-1" id="f1bX_NKkqyRe3kOPFUHM">
+    <mxGraphModel dx="3184" dy="1402" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" mermaidData="{&#xa;  &quot;data&quot;: &quot;flowchart TB\n\n    START([시작])\n\n    A[\&quot;1. 셔틀 출발 시각 도래&lt;br/&gt;(해당 셔틀의 출발 시간이 되었습니다.)\&quot;]\n\n    B[\&quot;2. 운전기사 예약자 명단 확인&lt;br/&gt;(해당 셔틀의 예약자 명단을 확인합니다.)\&quot;]\n\n    C[\&quot;3. 학생 학번 확인&lt;br/&gt;(학생이 기사에게 학번을 말합니다.)\&quot;]\n\n    D{\&quot;4. 예약자가 실제로&lt;br/&gt;탑승했는가?\&quot;}\n\n    %% 탑승한 경우\n    E1[\&quot;5-1. 이용 완료 처리&lt;br/&gt;(해당 학생의 탑승을 확인합니다.)\&quot;]\n\n    E2[\&quot;5-2. 예약 상태 변경&lt;br/&gt;(예약 상태를 &#39;이용 완료&#39;로 변경합니다.)\&quot;]\n\n    E3[\&quot;5-3. 이용 완료 상태 저장&lt;br/&gt;(이용 완료 정보를 저장합니다.)\&quot;]\n\n    %% 미탑승한 경우\n    N1[\&quot;6-1. 노쇼 처리&lt;br/&gt;(예약자가 탑승하지 않았음을 확인합니다.)\&quot;]\n\n    N2[\&quot;6-2. 예약 상태 변경&lt;br/&gt;(예약 상태를 &#39;노쇼&#39;로 변경합니다.)\&quot;]\n\n    N3[\&quot;6-3. 노쇼 기록 저장&lt;br/&gt;(노쇼 정보를 저장합니다.)\&quot;]\n\n    END([처리 종료])\n\n\n    %% =========================\n    %% 메인 흐름\n    %% =========================\n\n    START --&gt; A\n    A --&gt; B\n    B --&gt; C\n    C --&gt; D\n\n    %% 탑승\n    D -- \&quot;예\&quot; --&gt; E1\n    E1 --&gt; E2\n    E2 --&gt; E3\n    E3 --&gt; END\n\n    %% 미탑승\n    D -- \&quot;아니오\&quot; --&gt; N1\n    N1 --&gt; N2\n    N2 --&gt; N3\n    N3 --&gt; END\n\n\n    %% =========================\n    %% 스타일\n    %% =========================\n\n    classDef startEnd fill:#e8f2ff,stroke:#2563eb,stroke-width:2px,color:#111;\n    classDef process fill:#f8fafc,stroke:#2563eb,stroke-width:1.5px,color:#111;\n    classDef decision fill:#dcfce7,stroke:#059669,stroke-width:1.5px,color:#111;\n    classDef success fill:#ecfdf5,stroke:#10b981,stroke-width:1.5px,color:#111;\n    classDef noshow fill:#fff1f2,stroke:#fb7185,stroke-width:1.5px,color:#b91c1c;\n\n    class START,END startEnd;\n    class A,B,C process;\n    class D decision;\n    class E1,E2,E3 success;\n    class N1,N2,N3 noshow;\n&quot;,&#xa;  &quot;config&quot;: null&#xa;}" id="ZqA08LDuJ-vWbRgGG8nV-1">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry height="1190" width="592" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="시작" mermaidId="n:START" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#e8f2ff;strokeColor=#2563eb;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="시작" id="ZqA08LDuJ-vWbRgGG8nV-2">
+          <mxCell parent="ZqA08LDuJ-vWbRgGG8nV-1" style="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#e8f2ff;strokeColor=#2563eb;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="50" width="147" x="-80.5" y="20" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="1. 셔틀 출발 시각 도래&#xa;(해당 셔틀의 출발 시간이 되었습니다.)" mermaidId="n:A" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#f8fafc;strokeColor=#2563eb;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="1. 셔틀 출발 시각 도래&#xa;(해당 셔틀의 출발 시간이 되었습니다.)" id="ZqA08LDuJ-vWbRgGG8nV-3">
+          <mxCell parent="ZqA08LDuJ-vWbRgGG8nV-1" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#f8fafc;strokeColor=#2563eb;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="73" width="318" x="-166" y="109" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="2. 운전기사 예약자 명단 확인&#xa;(해당 셔틀의 예약자 명단을 확인합니다.)" mermaidId="n:B" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#f8fafc;strokeColor=#2563eb;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="2. 운전기사 예약자 명단 확인&#xa;(해당 셔틀의 예약자 명단을 확인합니다.)" id="ZqA08LDuJ-vWbRgGG8nV-4">
+          <mxCell parent="ZqA08LDuJ-vWbRgGG8nV-1" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#f8fafc;strokeColor=#2563eb;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="73" width="332" x="-173" y="232" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="3. 학생 학번 확인&#xa;(학생이 기사에게 학번을 말합니다.)" mermaidId="n:C" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#f8fafc;strokeColor=#2563eb;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="3. 학생 학번 확인&#xa;(학생이 기사에게 학번을 말합니다.)" id="ZqA08LDuJ-vWbRgGG8nV-5">
+          <mxCell parent="ZqA08LDuJ-vWbRgGG8nV-1" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#f8fafc;strokeColor=#2563eb;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="73" width="298" x="-156" y="355" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="ZqA08LDuJ-vWbRgGG8nV-26" edge="1" parent="ZqA08LDuJ-vWbRgGG8nV-1" source="ZqA08LDuJ-vWbRgGG8nV-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ZqA08LDuJ-vWbRgGG8nV-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZqA08LDuJ-vWbRgGG8nV-27" edge="1" parent="ZqA08LDuJ-vWbRgGG8nV-1" source="ZqA08LDuJ-vWbRgGG8nV-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="ZqA08LDuJ-vWbRgGG8nV-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject label="4. 예약자가 실제로&#xa;탑승했는가?" mermaidId="n:D" mermaidBaseStyle="rhombus;html=1;strokeWidth=1.5;whiteSpace=wrap;fillColor=#dcfce7;strokeColor=#059669;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="4. 예약자가 실제로&#xa;탑승했는가?" id="ZqA08LDuJ-vWbRgGG8nV-6">
+          <mxCell parent="ZqA08LDuJ-vWbRgGG8nV-1" style="rhombus;html=1;strokeWidth=1.5;whiteSpace=wrap;fillColor=#dcfce7;strokeColor=#059669;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="152" width="217" x="-117" y="478" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="5-1. 이용 완료 처리&#xa;(해당 학생의 탑승을 확인합니다.)" mermaidId="n:E1" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#ecfdf5;strokeColor=#10b981;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="5-1. 이용 완료 처리&#xa;(해당 학생의 탑승을 확인합니다.)" id="ZqA08LDuJ-vWbRgGG8nV-7">
+          <mxCell parent="ZqA08LDuJ-vWbRgGG8nV-1" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#ecfdf5;strokeColor=#10b981;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="73" width="283" x="-330" y="766" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="5-2. 예약 상태 변경&#xa;(예약 상태를 &#39;이용 완료&#39;로 변경합니다.)" mermaidId="n:E2" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#ecfdf5;strokeColor=#10b981;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="5-2. 예약 상태 변경&#xa;(예약 상태를 &#39;이용 완료&#39;로 변경합니다.)" id="ZqA08LDuJ-vWbRgGG8nV-8">
+          <mxCell parent="ZqA08LDuJ-vWbRgGG8nV-1" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#ecfdf5;strokeColor=#10b981;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="73" width="323" x="-350" y="889" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="5-3. 이용 완료 상태 저장&#xa;(이용 완료 정보를 저장합니다.)" mermaidId="n:E3" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#ecfdf5;strokeColor=#10b981;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="5-3. 이용 완료 상태 저장&#xa;(이용 완료 정보를 저장합니다.)" id="ZqA08LDuJ-vWbRgGG8nV-9">
+          <mxCell parent="ZqA08LDuJ-vWbRgGG8nV-1" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#ecfdf5;strokeColor=#10b981;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="73" width="269" x="-323" y="1012" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="6-1. 노쇼 처리&#xa;(예약자가 탑승하지 않았음을 확인합니다.)" mermaidId="n:N1" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#fff1f2;strokeColor=#fb7185;fontColor=#b91c1c;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="6-1. 노쇼 처리&#xa;(예약자가 탑승하지 않았음을 확인합니다.)" id="ZqA08LDuJ-vWbRgGG8nV-10">
+          <mxCell parent="ZqA08LDuJ-vWbRgGG8nV-1" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#fff1f2;strokeColor=#fb7185;fontColor=#b91c1c;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="73" width="342" x="3" y="766" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="6-2. 예약 상태 변경&#xa;(예약 상태를 &#39;노쇼&#39;로 변경합니다.)" mermaidId="n:N2" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#fff1f2;strokeColor=#fb7185;fontColor=#b91c1c;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="6-2. 예약 상태 변경&#xa;(예약 상태를 &#39;노쇼&#39;로 변경합니다.)" id="ZqA08LDuJ-vWbRgGG8nV-11">
+          <mxCell parent="ZqA08LDuJ-vWbRgGG8nV-1" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#fff1f2;strokeColor=#fb7185;fontColor=#b91c1c;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="73" width="289" x="30" y="889" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="6-3. 노쇼 기록 저장&#xa;(노쇼 정보를 저장합니다.)" mermaidId="n:N3" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#fff1f2;strokeColor=#fb7185;fontColor=#b91c1c;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="6-3. 노쇼 기록 저장&#xa;(노쇼 정보를 저장합니다.)" id="ZqA08LDuJ-vWbRgGG8nV-12">
+          <mxCell parent="ZqA08LDuJ-vWbRgGG8nV-1" style="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=#fff1f2;strokeColor=#fb7185;fontColor=#b91c1c;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="73" width="234" x="57" y="1012" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="처리 종료" mermaidId="n:END" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#e8f2ff;strokeColor=#2563eb;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="처리 종료" id="ZqA08LDuJ-vWbRgGG8nV-13">
+          <mxCell parent="ZqA08LDuJ-vWbRgGG8nV-1" style="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#e8f2ff;strokeColor=#2563eb;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" vertex="1">
+            <mxGeometry height="35" width="171" x="-88" y="1140" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:START-&gt;A#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="ZqA08LDuJ-vWbRgGG8nV-14">
+          <mxCell edge="1" parent="ZqA08LDuJ-vWbRgGG8nV-1" source="ZqA08LDuJ-vWbRgGG8nV-2" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="ZqA08LDuJ-vWbRgGG8nV-3">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:A-&gt;B#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="ZqA08LDuJ-vWbRgGG8nV-15">
+          <mxCell edge="1" parent="ZqA08LDuJ-vWbRgGG8nV-1" source="ZqA08LDuJ-vWbRgGG8nV-3" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="ZqA08LDuJ-vWbRgGG8nV-4">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:B-&gt;C#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="ZqA08LDuJ-vWbRgGG8nV-16">
+          <mxCell edge="1" parent="ZqA08LDuJ-vWbRgGG8nV-1" source="ZqA08LDuJ-vWbRgGG8nV-4" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="ZqA08LDuJ-vWbRgGG8nV-5">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:C-&gt;D#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="ZqA08LDuJ-vWbRgGG8nV-17">
+          <mxCell edge="1" parent="ZqA08LDuJ-vWbRgGG8nV-1" source="ZqA08LDuJ-vWbRgGG8nV-5" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="ZqA08LDuJ-vWbRgGG8nV-6">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:E1-&gt;E2#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="ZqA08LDuJ-vWbRgGG8nV-19">
+          <mxCell edge="1" parent="ZqA08LDuJ-vWbRgGG8nV-1" source="ZqA08LDuJ-vWbRgGG8nV-7" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="ZqA08LDuJ-vWbRgGG8nV-8">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:E2-&gt;E3#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="ZqA08LDuJ-vWbRgGG8nV-20">
+          <mxCell edge="1" parent="ZqA08LDuJ-vWbRgGG8nV-1" source="ZqA08LDuJ-vWbRgGG8nV-8" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="ZqA08LDuJ-vWbRgGG8nV-9">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:E3-&gt;END#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0;entryY=0.23;" mermaidBaseValue="" id="ZqA08LDuJ-vWbRgGG8nV-21">
+          <mxCell edge="1" parent="ZqA08LDuJ-vWbRgGG8nV-1" source="ZqA08LDuJ-vWbRgGG8nV-9" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0;entryY=0.23;rounded=0;" target="ZqA08LDuJ-vWbRgGG8nV-13">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="-188" y="1110" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:N1-&gt;N2#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="ZqA08LDuJ-vWbRgGG8nV-23">
+          <mxCell edge="1" parent="ZqA08LDuJ-vWbRgGG8nV-1" source="ZqA08LDuJ-vWbRgGG8nV-10" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="ZqA08LDuJ-vWbRgGG8nV-11">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:N2-&gt;N3#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;" mermaidBaseValue="" id="ZqA08LDuJ-vWbRgGG8nV-24">
+          <mxCell edge="1" parent="ZqA08LDuJ-vWbRgGG8nV-1" source="ZqA08LDuJ-vWbRgGG8nV-11" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="ZqA08LDuJ-vWbRgGG8nV-12">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:N3-&gt;END#0" mermaidBaseStyle="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=1;entryY=0.23;" mermaidBaseValue="" id="ZqA08LDuJ-vWbRgGG8nV-25">
+          <mxCell edge="1" parent="ZqA08LDuJ-vWbRgGG8nV-1" source="ZqA08LDuJ-vWbRgGG8nV-12" style="curved=1;startArrow=none;endArrow=block;endSize=7;strokeColor=light-dark(#333333,#cccccc);exitX=0.5;exitY=1;entryX=1;entryY=0.23;rounded=0;" target="ZqA08LDuJ-vWbRgGG8nV-13">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="174" y="1110" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;span style=&quot;font-size: 20px;&quot;&gt;주요 규칙&lt;/span&gt;&lt;div&gt;&lt;span style=&quot;font-size: 20px;&quot;&gt;1. 운전기사는 출발 시간 도래 시&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;예약자 명단 확인합니다.&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 20px;&quot;&gt;2.&amp;nbsp; 학새이 학번을 말하면 예약자 명단과 일치하는지 확인합니다.&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 20px;&quot;&gt;3. 탑승한 경우 예약 상태를 &#39;이용 완료&#39;로 변경합니다.&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 20px;&quot;&gt;4. 탑승하지 않은 경우 &#39;노쇼&#39;로 처리합니다.&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 20px;&quot;&gt;5. 처리 결과는 즉시 시스템에 저장합니다.&lt;/span&gt;&lt;/div&gt;" mermaidId="n:START" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#e8f2ff;strokeColor=#2563eb;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="시작" id="ZqA08LDuJ-vWbRgGG8nV-31">
+          <mxCell parent="ZqA08LDuJ-vWbRgGG8nV-1" style="html=1;rounded=1;whiteSpace=wrap;arcSize=0;strokeWidth=2;fillColor=#fff2cc;strokeColor=#d6b656;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;align=left;" vertex="1">
+            <mxGeometry height="295" width="298" x="250" y="45" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="ZqA08LDuJ-vWbRgGG8nV-32" parent="ZqA08LDuJ-vWbRgGG8nV-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;span style=&quot;font-size: 16px;&quot;&gt;예&lt;/span&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 16px;&quot;&gt;(탑승함)&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="123" x="-250" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="ZqA08LDuJ-vWbRgGG8nV-33" parent="ZqA08LDuJ-vWbRgGG8nV-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;span style=&quot;font-size: 16px;&quot;&gt;아니요&lt;/span&gt;&lt;div&gt;&lt;span style=&quot;font-size: 16px;&quot;&gt;(미탑승)&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="123" x="100" y="650" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;font style=&quot;font-size: 21px;&quot;&gt;참고 사항&lt;br&gt;&lt;/font&gt;&lt;div&gt;&lt;span style=&quot;font-size: 21px; background-color: transparent; color: rgb(17, 17, 17);&quot;&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;• &lt;/span&gt;학생은 승강장에서 기사에게 학번을 말하고&amp;nbsp;&lt;/span&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(17, 17, 17); background-color: transparent;&quot;&gt;&lt;font style=&quot;font-size: 21px;&quot;&gt;&amp;nbsp; &amp;nbsp;탑승힙니다.&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 21px;&quot;&gt;&lt;span style=&quot;color: rgb(17, 17, 17);&quot;&gt;• 기사는 예약자 명단을 확인하여 탑승 여부를 직접&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;color: rgb(17, 17, 17); background-color: transparent;&quot;&gt;&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(17, 17, 17);&quot;&gt;&lt;font style=&quot;font-size: 21px;&quot;&gt;&amp;nbsp; &amp;nbsp;처리합니다.&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(17, 17, 17);&quot;&gt;&lt;font style=&quot;font-size: 21px;&quot;&gt;•&amp;nbsp; 노쇼 처리 시 해당 좌석은 이용 완료로 간주되지&amp;nbsp;&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(17, 17, 17);&quot;&gt;&lt;font style=&quot;font-size: 21px;&quot;&gt;&amp;nbsp; &amp;nbsp; 않습니다.&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 21px;&quot;&gt;&lt;span style=&quot;color: rgb(17, 17, 17);&quot;&gt;•&amp;nbsp; 노쇼 기록은 추후 통계 및 운영 관리를 위해&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;color: rgb(17, 17, 17);&quot;&gt;&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(17, 17, 17);&quot;&gt;&lt;font style=&quot;font-size: 21px;&quot;&gt;&amp;nbsp; &amp;nbsp; 사용됩니다.&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(17, 17, 17);&quot;&gt;&lt;font style=&quot;font-size: 21px;&quot;&gt;•&amp;nbsp; 탑승 확인/노쇼 처리는 출발 시각 이후에만&amp;nbsp;&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(17, 17, 17);&quot;&gt;&lt;font style=&quot;font-size: 21px;&quot;&gt;&amp;nbsp; &amp;nbsp; 가능합니다.&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;" mermaidId="n:START" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#e8f2ff;strokeColor=#2563eb;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="시작" id="ZqA08LDuJ-vWbRgGG8nV-34">
+          <mxCell parent="ZqA08LDuJ-vWbRgGG8nV-1" style="html=1;rounded=1;whiteSpace=wrap;arcSize=0;strokeWidth=2;fillColor=#F5F3FF;strokeColor=#9673a6;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;align=left;" vertex="1">
+            <mxGeometry height="295" width="473" x="260" y="385" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;div&gt;&lt;font style=&quot;font-size: 20px;&quot;&gt;화면 표시 예시&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 20px;&quot;&gt;• 운행 노션&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 20px;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(17, 17, 17), rgb(0, 0, 0));&quot;&gt;• 출발 시간&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 20px;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(17, 17, 17), rgb(0, 0, 0));&quot;&gt;• 탑승 장소&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 20px;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(17, 17, 17), rgb(0, 0, 0));&quot;&gt;• 예약자 명단&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 20px;&quot;&gt;• 학생 학번&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(17, 17, 17), rgb(0, 0, 0));&quot;&gt;&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 20px;&quot;&gt;• 예약 상태&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 20px;&quot;&gt;&amp;nbsp; &amp;nbsp;(예: 예약됨)&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 20px;&quot;&gt;• 탑승 확인 버튼&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 20px;&quot;&gt;• 노쇼 처리 버튼&lt;/font&gt;&lt;/div&gt;" mermaidId="n:START" mermaidBaseStyle="html=1;rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;fillColor=#e8f2ff;strokeColor=#2563eb;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;" mermaidBaseValue="시작" id="ZqA08LDuJ-vWbRgGG8nV-30">
+          <mxCell parent="1" style="html=1;rounded=1;whiteSpace=wrap;arcSize=0;strokeWidth=2;fillColor=#e8f2ff;strokeColor=#2563eb;fontColor=#111;fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;fontSize=16;align=left;" vertex="1">
+            <mxGeometry height="278" width="275.5" x="-570" y="80" as="geometry" />
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

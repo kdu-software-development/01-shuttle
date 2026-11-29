@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}대기 등록 | 경동대학교 셔틀버스{% endblock %}
+{% block content %}
+<section class="page-title-row">
+  <div>
+    <span class="eyebrow">WAITING LIST</span>
+    <h1>현재 선택한 셔틀은 만석입니다.</h1>
+    <p>대기 등록을 하면 취소 좌석 발생 시 순번에 따라 예약 전환 대상이 됩니다.</p>
+  </div>
+  <img class="title-mascot" src="{{ url_for('static', filename='kdu_mascot.png') }}" alt="">
+</section>
+
+<section class="content-grid two">
+  <div class="surface-card">
+    <div class="card-heading">
+      <span class="step-pill">SELECTED</span>
+      <div><h2>선택한 운행</h2><p>대기 등록 전 운행 정보를 다시 확인해주세요.</p></div>
+    </div>
+
+    <div class="detail-stack">
+      <div><span>탑승 날짜</span><b>{{ ride_date }}</b></div>
+      <div><span>노선</span><b>{{ schedule["route_name"] }}</b></div>
+      <div><span>구분</span><b>{{ schedule["direction"] }}</b></div>
+      <div><span>운행 시간</span><b>{{ schedule["departure_time"] }} → {{ schedule["arrival_time"] }}</b></div>
+    </div>
+  </div>
+
+  <div class="surface-card">
+    <div class="card-heading">
+      <span class="step-pill soft">WAITING</span>
+      <div><h2>대기 등록</h2><p>서버가 등록 직전에 좌석 상태를 다시 확인합니다.</p></div>
+    </div>
+
+    <div class="inline-alert info">
+      빈 좌석이 이미 생긴 경우 대기 등록 대신 일반 예약 화면으로 다시 안내됩니다.
+    </div>
+
+    <form method="POST" action="{{ url_for('waitlist') }}">
+      <input type="hidden" name="schedule_id" value="{{ schedule['schedule_id'] }}">
+      <input type="hidden" name="ride_date" value="{{ ride_date }}">
+      <div class="button-row">
+        <button class="primary-btn" type="submit">대기 등록</button>
+        <a class="ghost-btn" href="{{ url_for('reserve') }}">돌아가기</a>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}
