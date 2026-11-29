@@ -182,7 +182,7 @@ ON reservation (
 # 테스트 학생
 # =========================================================
 
-cursor.execute("INSERT INTO student (student_id, password_hash) VALUES (?, ?)", ("0000001", hash_password("demo-only")))
+cursor.executemany("INSERT INTO student (student_id, password_hash) VALUES (?, ?)", [(student_id, hash_password("1234")) for student_id in ("2221010", "0000001")])
 # =========================================================
 # 공식 셔틀 시간표
 # =========================================================
@@ -683,3 +683,4 @@ for row in cursor.fetchall():
 
 
 conn.close()
+
