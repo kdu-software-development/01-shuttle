@@ -1,5 +1,5 @@
 from flask import (
-    Flask, abort,
+    Flask,
     render_template,
     request,
     redirect,
@@ -38,11 +38,12 @@ def health():
 
 
 @app.before_request
-def block_driver_actions_in_public_demo():
+def require_driver_demo_login():
     if os.environ.get("SHUTTLE_PUBLIC_DEMO") == "1" and request.endpoint in {
         "driver", "driver_complete", "driver_no_show"
     }:
-        abort(403)
+        if "student_id" not in session:
+            return redirect(url_for("home"))
 
 
 # =========================================================
@@ -2384,4 +2385,5 @@ if __name__ == "__main__":
         port=5000,
         debug=False
     )
+
 
