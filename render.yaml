@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: kdu-shuttle-demo
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: (test -s shuttle.db || python database.py) && exec gunicorn --bind 0.0.0.0:$PORT app:app
+    healthCheckPath: /healthz
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: SHUTTLE_PUBLIC_DEMO
+        value: "1"
+      - key: TZ
+        value: Asia/Seoul
+

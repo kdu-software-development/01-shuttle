@@ -1,5 +1,5 @@
 from flask import (
-    Flask,
+    Flask, abort,
     render_template,
     request,
     redirect,
@@ -8,6 +8,8 @@ from flask import (
     flash
 )
 
+import os
+import secrets
 import sqlite3
 import random
 import hashlib
@@ -24,10 +26,23 @@ from datetime import datetime, timedelta, time
 
 app = Flask(__name__)
 
-app.secret_key = __import__("secrets").token_hex(32)
+app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
 
 BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = BASE_DIR / "shuttle.db"
+
+
+@app.get("/healthz")
+def health():
+    return {"status": "ok"}
+
+
+@app.before_request
+def block_driver_actions_in_public_demo():
+    if os.environ.get("SHUTTLE_PUBLIC_DEMO") == "1" and request.endpoint in {
+        "driver", "driver_complete", "driver_no_show"
+    }:
+        abort(403)
 
 
 # =========================================================
@@ -2369,3 +2384,4 @@ if __name__ == "__main__":
         port=5000,
         debug=False
     )
+
